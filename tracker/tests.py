@@ -1,0 +1,13 @@
+import pytest
+from tracker.models import User
+
+
+@pytest.mark.django_db
+def test_create_user():
+    user = User.objects.create_user(
+        username='testuser',
+        password='password123',
+        role='DEVELOPER'
+    )
+
+    assert user.username == 'testuser'
